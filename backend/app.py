@@ -1,12 +1,3 @@
-"""
-ScanVD — Video Content Scanner Backend
-app.py — application factory
-
-Wires together:
- - CORS middleware
- - API routers  (upload / search / video)
- - Static frontend mount
-"""
 
 import os
 
@@ -28,12 +19,12 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ── API routers ───────────────────────────────────────────────────────────────
+# API routers
 app.include_router(upload.router, prefix="/api")
 app.include_router(search.router, prefix="/api")
 app.include_router(video.router, prefix="/api")
 
-# ── Serve frontend static files ───────────────────────────────────────────────
+# Serve frontend static files
 _FRONTEND_DIR = os.path.abspath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "frontend")
 )

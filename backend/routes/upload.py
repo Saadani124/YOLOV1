@@ -17,7 +17,6 @@ router = APIRouter()
 @router.post("/upload")
 async def upload_video(file: UploadFile = File(...)):
 
-    # ── Validate extension ────────────────────────────────────────────────────
     ext = os.path.splitext(file.filename)[1].lower()
     if ext not in ALLOWED_EXTENSIONS:
         raise HTTPException(
@@ -28,7 +27,7 @@ async def upload_video(file: UploadFile = File(...)):
             ),
         )
 
-    # ── Save to disk ──────────────────────────────────────────────────────────
+    #Save to disk
     video_id = str(uuid.uuid4())
     video_filename = f"{video_id}{ext}"
     video_path = os.path.join(UPLOAD_DIR, video_filename)
@@ -39,7 +38,7 @@ async def upload_video(file: UploadFile = File(...)):
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Failed to save file: {exc}") from exc
 
-    # ── Guard: ffmpeg required ────────────────────────────────────────────────
+    #Guard: ffmpeg required
     if not FFMPEG_AVAILABLE:
         if os.path.exists(video_path):
             os.remove(video_path)
@@ -52,7 +51,7 @@ async def upload_video(file: UploadFile = File(...)):
             ),
         )
 
-    # ── Transcribe
+    #Transcribe
     try:
         print(f"Transcribing: {file.filename} …")
         result = model.transcribe(
