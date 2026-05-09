@@ -94,14 +94,24 @@ Open **http://localhost:8000** in your browser. That's it — the backend serves
 scanvd/
 ├── backend/
 │   ├── __init__.py
-│   ├── app.py          # FastAPI app — upload, transcribe, search endpoints
-│   └── uploads/        # Temporary video storage (git-ignored)
+│   ├── app.py              # FastAPI factory — wires routers + static mount
+│   ├── config.py           # ffmpeg discovery, constants (UPLOAD_DIR, etc.)
+│   ├── whisper_loader.py   # Whisper model load + ffmpeg monkey-patch
+│   ├── store.py            # In-memory transcription store
+│   ├── models.py           # Pydantic request/response schemas
+│   ├── utils.py            # format_time helper
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── upload.py       # POST /api/upload
+│   │   ├── search.py       # POST /api/search
+│   │   └── video.py        # GET  /api/video/{id}, /api/transcript/{id}
+│   └── uploads/            # Temporary video storage (git-ignored)
 ├── frontend/
-│   ├── index.html      # Single-page UI
-│   ├── style.css       # All styles
-│   └── app.js          # All client-side logic
+│   ├── index.html          # Single-page UI
+│   ├── style.css           # All styles
+│   └── app.js              # All client-side logic
 ├── requirements.txt
-├── run.py              # Entry point — starts Uvicorn
+├── run.py                  # Entry point — starts Uvicorn
 └── README.md
 ```
 
